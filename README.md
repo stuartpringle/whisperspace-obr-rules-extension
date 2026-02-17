@@ -19,6 +19,12 @@ npm run dev
 
 Load `dist/manifest.json` in Owlbear Rodeo after building.
 
+## Rules UI Source
+- The extension now hosts the live docs experience from `https://docs.whisperspace.com` inside the OBR popover.
+- This keeps OBR rules browsing aligned with the docs site (search, chapter tree, link behavior, and styling updates).
+- Optional override:
+  - `VITE_WHISPERSPACE_DOCS_URL` (defaults to `https://docs.whisperspace.com`)
+
 ## Hosting
 - Target: `https://obr.whisperspace.com/rules/manifest.json` (or separate subdomain if preferred)
 - Build output: `dist/`
