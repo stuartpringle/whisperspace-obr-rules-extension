@@ -9,6 +9,14 @@ npm install
 npm run build
 ```
 
+Required workflow note:
+- After every batch of changes, run `npm run build`.
+- To publish to the live OBR host path used by `obr.whisperspace.com`, run:
+  ```bash
+  npm run deploy:live
+  ```
+  This rebuilds and syncs `dist/` into `/hdd/sites/stuartpringle/whisperspace-obr-extension/dist/rules/` so `https://obr.whisperspace.com/rules/manifest.json` resolves.
+
 ## Development
 
 ```bash
