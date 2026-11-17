@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -b && vite build",
-    "deploy:live": "npm run build && mkdir -p /hdd/sites/stuartpringle/whisperspace-obr-extension/dist/rules && rsync -a --delete dist/ /hdd/sites/stuartpringle/whisperspace-obr-extension/dist/rules/",
+    "deploy:live": "npm run build && cp public/manifest.json ../sheet/public/rules/manifest.json && npm --prefix ../sheet run build",
     "dev": "vite",
     "preview": "vite preview --host"
   },

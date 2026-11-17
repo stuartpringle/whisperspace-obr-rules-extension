@@ -9,12 +9,8 @@ npm install
 npm run build
 ```
 
-Required workflow note:
-- After every update batch, run:
-  ```bash
-  npm run deploy:live
-  ```
-- This is required for live availability. It rebuilds and syncs `dist/` into `/hdd/sites/stuartpringle/whisperspace-obr-extension/dist/rules/` so `https://obr.whisperspace.com/rules/manifest.json` resolves.
+The live rules reference manifest is served from `../sheet/dist/rules/manifest.json`.
+Run `npm run deploy:live` after manifest changes. It copies the manifest into the sheet's public assets and rebuilds the sheet, whose `dist/` directory is Apache's document root.
 
 ## Development
 
@@ -24,7 +20,7 @@ npm run dev
 
 ## Manifest
 
-Load `dist/manifest.json` in Owlbear Rodeo after building.
+Load `https://obr.whisperspace.com/rules/manifest.json` in Owlbear Rodeo.
 
 ## Rules UI Source
 - The extension now hosts the live docs experience from `https://docs.whisperspace.com` inside the OBR popover.
@@ -33,9 +29,8 @@ Load `dist/manifest.json` in Owlbear Rodeo after building.
   - `VITE_WHISPERSPACE_DOCS_URL` (defaults to `https://docs.whisperspace.com`)
 
 ## Hosting
-- Target: `https://obr.whisperspace.com/rules/manifest.json` (or separate subdomain if preferred)
-- Build output: `dist/`
-- Deploy model: build from this project directory and serve the `dist/` folder directly.
+- Target: `https://obr.whisperspace.com/rules/manifest.json`
+- The live popover is `/rules.html` on the sheet host, which opens the docs site. The rules extension's standalone `dist/` is a development build and is not served by Apache.
 
 ## Related Repos
 
