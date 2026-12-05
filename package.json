@@ -2,32 +2,10 @@
   "name": "whisperspace-obr-rules-extension",
   "private": true,
   "version": "0.1.0",
-  "rulesVersion": "0.1.0",
+  "description": "Manifest-only: the rules reference popover is the sheet host's /rules.html (opens docs.whisperspace.com).",
   "type": "module",
   "scripts": {
-    "build": "tsc -b && vite build",
-    "deploy:live": "npm run build && cp public/manifest.json ../sheet/public/rules/manifest.json && npm --prefix ../sheet run build",
-    "dev": "vite",
-    "preview": "vite preview --host"
-  },
-  "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^7.3.7",
-    "@mui/material": "^7.3.7",
-    "@owlbear-rodeo/sdk": "^3.1.0",
-    "@whisperspace/sdk": "github:stuartpringle/whisperspace-sdk",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "zod": "^3.24.1"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
-    "tar": "^7.5.7",
-    "typescript": "^5.7.3",
-    "vite": "^6.0.9",
-    "yaml": "^2.8.2"
+    "check": "node -e \"const m=JSON.parse(require('fs').readFileSync('public/manifest.json','utf8')); if(m.action?.popover!=='/rules.html') throw new Error('popover must be /rules.html'); console.log('manifest ok')\"",
+    "sync:sheet": "npm run check && cp public/manifest.json ../sheet/public/rules/manifest.json && echo 'Copied into ../sheet/public/rules/. Deploy the sheet to publish it.'"
   }
 }
