@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "manifest_version": 1,
   "description": "Shared Whisperspace rules reference.",
-  "icon": "/icon.svg",
+  "icon": "/rules/icon-rules.svg",
   "author": "Whisperspace",
   "action": {
     "title": "Whisperspace Rules Reference",
-    "icon": "/icon.svg",
+    "icon": "/rules/icon-rules.svg",
     "popover": "/rules.html",
     "width": 860,
     "height": 820

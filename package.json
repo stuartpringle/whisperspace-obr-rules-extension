@@ -6,6 +6,6 @@
   "type": "module",
   "scripts": {
     "check": "node -e \"const m=JSON.parse(require('fs').readFileSync('public/manifest.json','utf8')); if(m.action?.popover!=='/rules.html') throw new Error('popover must be /rules.html'); console.log('manifest ok')\"",
-    "sync:sheet": "npm run check && cp public/manifest.json ../sheet/public/rules/manifest.json && echo 'Copied into ../sheet/public/rules/. Deploy the sheet to publish it.'"
+    "sync:sheet": "npm run check && cp public/manifest.json public/icon-rules.svg ../sheet/public/rules/ && echo 'Copied into ../sheet/public/rules/. Deploy the sheet to publish it.'"
   }
 }
