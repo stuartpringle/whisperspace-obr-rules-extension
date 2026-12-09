@@ -2,7 +2,7 @@
   "name": "whisperspace-obr-rules-extension",
   "private": true,
   "version": "0.1.0",
-  "description": "Manifest-only: the rules reference popover is the sheet host's /rules.html (opens rules.whisperspace.com).",
+  "description": "Manifest-only: the rules reference popover is the sheet host's /rules.html (rules.whisperspace.com with a window-size menu).",
   "type": "module",
   "scripts": {
     "check": "node -e \"const m=JSON.parse(require('fs').readFileSync('public/manifest.json','utf8')); if(m.action?.popover!=='/rules.html') throw new Error('popover must be /rules.html'); console.log('manifest ok')\"",
