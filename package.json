@@ -2,6 +2,7 @@
   "name": "whisperspace-obr-rules-extension",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Manifest-only: the rules reference popover is the sheet host's /rules.html (rules.whisperspace.com with a window-size menu).",
   "type": "module",
   "scripts": {
